@@ -1,6 +1,6 @@
-import { eq } from "drizzle-orm";
+import { eq, like, or } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users } from "../drizzle/schema";
+import { InsertUser, users, opportunities } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -87,6 +87,36 @@ export async function getUserByOpenId(openId: string) {
   const result = await db.select().from(users).where(eq(users.openId, openId)).limit(1);
 
   return result.length > 0 ? result[0] : undefined;
+}
+
+export async function getAllOpportunities() {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(opportunities).orderBy(opportunities.updatedAt);
+}
+
+export async function getOpportunitiesByType(type: "airdrop" | "testnet" | "bounty") {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(opportunities).where(eq(opportunities.type, type));
+}
+
+export async function getOpportunitiesByRiskLevel(riskLevel: "low" | "medium" | "high") {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(opportunities).where(eq(opportunities.riskLevel, riskLevel));
+}
+
+export async function searchOpportunities(query: string) {
+  const db = await getDb();
+  if (!db) return [];
+  // Simple search by name or description
+  return db.select().from(opportunities).where(
+    or(
+      like(opportunities.name, `%${query}%`),
+      like(opportunities.description, `%${query}%`)
+    )
+  );
 }
 
 // TODO: add feature queries here as your schema grows.

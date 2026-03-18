@@ -1,5 +1,20 @@
 {
   "version": "7",
   "dialect": "mysql",
-  "entries": []
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1773836139418,
+      "tag": "0000_bright_gamma_corps",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1773836241193,
+      "tag": "0001_mature_elektra",
+      "breakpoints": true
+    }
+  ]
 }

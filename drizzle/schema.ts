@@ -25,4 +25,24 @@ export const users = mysqlTable("users", {
 export type User = typeof users.$inferSelect;
 export type InsertUser = typeof users.$inferInsert;
 
+export const opportunities = mysqlTable("opportunities", {
+  id: int("id").autoincrement().primaryKey(),
+  name: varchar("name", { length: 255 }).notNull(),
+  type: mysqlEnum("type", ["airdrop", "testnet", "bounty"]).notNull(),
+  description: text("description"),
+  status: mysqlEnum("status", ["active", "potential", "past"]).default("active").notNull(),
+  riskLevel: mysqlEnum("riskLevel", ["low", "medium", "high"]).notNull(),
+  rewardAmount: varchar("rewardAmount", { length: 255 }),
+  rewardType: varchar("rewardType", { length: 100 }),
+  sourceUrl: varchar("sourceUrl", { length: 512 }),
+  sourceTitle: varchar("sourceTitle", { length: 255 }),
+  participationInstructions: text("participationInstructions"),
+  notes: text("notes"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type Opportunity = typeof opportunities.$inferSelect;
+export type InsertOpportunity = typeof opportunities.$inferInsert;
+
 // TODO: Add your tables here

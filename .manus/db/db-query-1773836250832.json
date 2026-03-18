@@ -1,0 +1,9 @@
+{
+  "query": "CREATE TABLE `opportunities` (\n\t`id` int AUTO_INCREMENT NOT NULL,\n\t`name` varchar(255) NOT NULL,\n\t`type` enum('airdrop','testnet','bounty') NOT NULL,\n\t`description` text,\n\t`status` enum('active','potential','past') NOT NULL DEFAULT 'active',\n\t`riskLevel` enum('low','medium','high') NOT NULL,\n\t`rewardAmount` varchar(255),\n\t`rewardType` varchar(100),\n\t`sourceUrl` varchar(512),\n\t`sourceTitle` varchar(255),\n\t`participationInstructions` text,\n\t`notes` text,\n\t`createdAt` timestamp NOT NULL DEFAULT (now()),\n\t`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,\n\tCONSTRAINT `opportunities_id` PRIMARY KEY(`id`)\n);",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway04.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3rYHrQ3Yee4vRGx.root --database oDNwWv6VP6GuGxCJM2Xq3k --execute CREATE TABLE `opportunities` (\n\t`id` int AUTO_INCREMENT NOT NULL,\n\t`name` varchar(255) NOT NULL,\n\t`type` enum('airdrop','testnet','bounty') NOT NULL,\n\t`description` text,\n\t`status` enum('active','potential','past') NOT NULL DEFAULT 'active',\n\t`riskLevel` enum('low','medium','high') NOT NULL,\n\t`rewardAmount` varchar(255),\n\t`rewardType` varchar(100),\n\t`sourceUrl` varchar(512),\n\t`sourceTitle` varchar(255),\n\t`participationInstructions` text,\n\t`notes` text,\n\t`createdAt` timestamp NOT NULL DEFAULT (now()),\n\t`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,\n\tCONSTRAINT `opportunities_id` PRIMARY KEY(`id`)\n);",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 1960
+}
